@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#18283e">
     <title>GuYi Access｜开源软件授权与卡密验证系统</title>
-    <meta name="description" content="GuYi Access 是一套开源软件授权与卡密验证系统，包含 PHP/MySQL 后端、JSON 验证接口、AES-256-GCM 加密响应及多语言客户端示例。">
-    <meta name="keywords" content="GuYi Access, 开源授权验证, 软件授权接口, 卡密验证, PHP 授权系统, AES-256-GCM, 设备绑定, 开发者 SDK">
+    <meta name="description" content="GuYi Access 是一套开源软件授权与卡密验证系统，包含 PHP/MySQL 后端、签名加密验证接口、防重放机制、自定义响应码及多语言客户端示例。">
+    <meta name="keywords" content="GuYi Access, 开源授权验证, 软件授权接口, 卡密验证, PHP 授权系统, 签名加密, HMAC-SHA256, 设备绑定, 易语言模块, 开发者 SDK">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="GuYiovo">
     <link rel="canonical" href="https://guyi-access-wed.pages.dev/">
@@ -19,13 +19,13 @@
     <meta property="og:locale" content="zh_CN">
     <meta property="og:site_name" content="GuYi Access">
     <meta property="og:title" content="GuYi Access｜开源软件授权与卡密验证系统">
-    <meta property="og:description" content="开源软件授权与卡密验证系统，提供 PHP/MySQL 后端、JSON 接口、AES-256-GCM 加密响应、设备绑定和多语言客户端示例。">
+    <meta property="og:description" content="开源软件授权与卡密验证系统，提供 PHP/MySQL 后端、签名加密接口、防重放、设备绑定和多语言客户端示例。">
     <meta property="og:url" content="https://guyi-access-wed.pages.dev/">
     <meta property="og:image" content="https://guyi-access-wed.pages.dev/img/mockup-pc.png">
     <meta property="og:image:alt" content="GuYi Access 桌面端软件界面预览">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GuYi Access｜开源软件授权与卡密验证">
-    <meta name="twitter:description" content="了解 GuYi Access 授权验证接口、开发文档、加密响应和多语言客户端示例。">
+    <meta name="twitter:description" content="了解 GuYi Access 授权验证接口、开发文档、签名加密协议和多语言客户端示例。">
     <meta name="twitter:image" content="https://guyi-access-wed.pages.dev/img/mockup-pc.png">
     <script type="application/ld+json">
     {
@@ -37,12 +37,12 @@
       "url": "https://guyi-access-wed.pages.dev/",
       "codeRepository": "https://github.com/GuYiovo/GuYi-Access",
       "author": {"@type": "Person", "name": "GuYiovo"},
-      "description": "一套开源软件授权与卡密验证系统，包含 PHP 后端、JSON API、AES-256-GCM 加密响应、设备绑定及多语言客户端集成示例。"
+      "description": "一套开源软件授权与卡密验证系统，包含 PHP 后端、签名加密 API、防重放、设备绑定及多语言客户端集成示例。"
     }
     </script>
-    <link rel="stylesheet" href="css/site.css?v=20261118-blackwhite2">
-    <script src="js/main.js?v=20261118-clear-glass1" defer></script>
-    <script src="js/changelog.js?v=20261118-nav1" defer></script>
+    <link rel="stylesheet" href="css/site.css?v=20261129-sign1">
+    <script src="js/main.js?v=20261129-sign1" defer></script>
+    <script src="js/changelog.js?v=20261129-sign1" defer></script>
 </head>
 <body>
 <div id="app-wrapper">
@@ -54,7 +54,7 @@
                 <a href="index.html" class="nav-brand"><img src="https://pub-8a73d0f678a64dc9abb02ea54e4c44c5.r2.dev/logo.png" alt="GuYi Access 标志">GuYi Access</a>
                 <div class="nav-version" aria-label="GuYi Access 当前最新版本">
                     <span class="nav-version-label-full">当前最新版本：</span><span class="nav-version-label-short">当前版本：</span><span class="nav-version-label-tiny">版本：</span>
-                    <strong id="nav-latest-version">2026.11.18</strong>
+                    <strong id="nav-latest-version">2026.11.29</strong>
                     <span class="sr-only" id="latest-version-status">正在同步云端版本号…</span>
                 </div>
             </div>
@@ -71,7 +71,7 @@
             <div class="container hero-grid">
                 <div class="hero-text">
                     <h1 class="title-lg" id="dynamic-title" style="min-height: 2.3em;">开源软件授权验证，<br><span class="text-gradient">让软件授权管理更安全。</span><span class="typing-cursor" aria-hidden="true"></span></h1>
-                    <p class="subtitle reveal" style="transition-delay:.2s; font-family: var(--font-mono); color: var(--text-muted); font-size: 14px;"><span style="color: var(--brand-cyan);">//</span> API 响应采用 AES-256-GCM 认证加密。<br>提供多语言客户端示例，帮助开发者快速接入软件授权验证。</p>
+                    <p class="subtitle reveal" style="transition-delay:.2s; font-family: var(--font-mono); color: var(--text-muted); font-size: 14px;"><span style="color: var(--brand-cyan);">//</span> 请求与响应全链路签名加密，内置防重放与会话票据。<br>提供多语言客户端示例，帮助开发者快速接入软件授权验证。</p>
                     <div class="hero-actions reveal" style="transition-delay:.3s;">
                         <a href="docs.html" class="btn btn-doc-blackwhite"><i class="fas fa-book"></i> 查看完整开发文档</a>
                         <a href="https://t.me/GuYi0u0" target="_blank" class="btn btn-community-blackwhite"><i class="fab fa-telegram"></i> 加入开发者社群</a>
@@ -80,7 +80,7 @@
                                 <i class="fas fa-download"></i> 下载与部署 <i class="fas fa-chevron-down chevron"></i>
                             </button>
                             <div class="download-dropdown" id="dlDropdown">
-                                <div class="dd-label">官方下载（v<span id="download-version">2026.11.18</span>）</div>
+                                <div class="dd-label">官方下载（v<span id="download-version">2026.11.29</span>）</div>
                                 <a class="dd-item" href="https://github.com/GuYiovo/GuYi-Access/archive/refs/heads/main.zip" target="_blank"><i class="fas fa-file-zipper"></i>下载最新 ZIP</a>
                                 <a class="dd-item" href="https://github.com/GuYiovo/GuYi-Access" target="_blank"><i class="fab fa-github"></i>访问 GitHub 仓库</a>
                                 <div class="dd-divider"></div>
@@ -161,8 +161,8 @@
                         <p>通过 API 获取应用更新信息和公开云变量。开发文档还介绍了用于自动分发授权卡密的管理接口。</p>
                     </article>
                     <article class="seo-card">
-                        <h3>AES-256-GCM API 加密响应</h3>
-                        <p>当前集成指南介绍了加密响应格式、密钥处理方式、解密步骤、JSON 响应结构及常见错误代码，帮助客户端统一处理验证结果。</p>
+                        <h3>签名加密与防重放</h3>
+                        <p>请求与响应都走签名信封：HKDF 派生方向密钥、HMAC-SHA256 签名、时间戳窗口加一次性 nonce 防重放，支持 AES-256-CBC / GCM / RC4 三种套件。</p>
                     </article>
                 </div>
             </div>
@@ -172,7 +172,7 @@
                 <div class="seo-section-heading">
                     <span class="seo-eyebrow">开发者文档</span>
                     <h2 id="integration-title">使用你熟悉的编程语言快速接入</h2>
-                    <p>文档提供 Python、JavaScript / Node.js、PHP、C#、Go、Java、C++ 和 Rust 客户端示例。每个示例均演示如何发送验证请求、处理 API 响应，以及在需要时解密 AES-256-GCM 数据。请求参数、部署要求、安全说明和响应代码请参阅 <a href="docs.html">GuYi Access 开发文档</a>。</p>
+                    <p>文档提供 PHP、Python、Node.js 与易语言的参考实现，覆盖密钥派生、信封组装、响应验签解密全流程；其他语言可按同样步骤接入。请求参数、部署要求、安全说明和响应代码请参阅 <a href="docs.html">GuYi Access 开发文档</a>。</p>
                     <p class="seo-deployment-note"><strong>部署环境要求：</strong>文档列出的基础环境为 PHP 7.2 或更高版本，并启用 PDO 和 JSON 扩展；数据库使用 MySQL 5.6 或更高版本。API 运行在你自行部署的服务端，项目网站仅提供文档和下载入口，并不是通用 API 地址。</p>
                 </div>
             </div>

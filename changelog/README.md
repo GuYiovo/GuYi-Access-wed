@@ -9,6 +9,7 @@ changelog/
 ├── index.json       # 更新记录索引，只保存日期、版本、文件名和简短摘要
 ├── README.md        # 本说明文件
 ├── 2026.11.18.md    # 2026.11.18 版本的完整更新正文
+├── 2026.11.29.md    # 2026.11.29 版本的完整更新正文
 └── 后续日期.md       # 以后每个版本新增一个 Markdown 文件
 ```
 
@@ -40,7 +41,7 @@ Markdown 比纯文本更适合长期维护：可以分级标题、列出变更�
 
 `https://cloudvariables.pages.dev/GuYiAccessversionnumbervariable.txt`
 
-首次打开会显示已确认的 `2026.11.18` 作为本地兜底值，然后尝试同步云端版本。Cloudflare Pages 对静态资源默认提供跨域读取响应头，普通静态 TXT 文件通常不需要额外配置。若以后将版本号改由 Pages Functions / Worker 动态返回，或自定义响应覆盖了跨域响应头，则需要额外配置 CORS。静态资源可在该站点的 `_headers` 文件中配置：
+首次打开会显示已确认的 `2026.11.29` 作为本地兜底值，然后尝试同步云端版本。Cloudflare Pages 对静态资源默认提供跨域读取响应头，普通静态 TXT 文件通常不需要额外配置。若以后将版本号改由 Pages Functions / Worker 动态返回，或自定义响应覆盖了跨域响应头，则需要额外配置 CORS。静态资源可在该站点的 `_headers` 文件中配置：
 
 ```text
 /GuYiAccessversionnumbervariable.txt

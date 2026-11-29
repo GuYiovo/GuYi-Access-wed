@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#18283e">
     <title>GuYi Access 开发文档｜授权验证 API 与加密说明</title>
-    <meta name="description" content="查看 GuYi Access 部署说明、JSON API 参数、设备绑定、AES-256-GCM 解密、响应代码及多语言客户端示例。">
-    <meta name="keywords" content="GuYi Access 开发文档, 授权验证 API, PHP MySQL 部署, AES-256-GCM 解密, 设备绑定, 卡密 API, Python SDK, C# SDK, Go SDK">
+    <meta name="description" content="查看 GuYi Access 部署说明、签名信封加密协议、卡密验证 API、设备绑定、响应代码与多语言客户端参考实现。">
+    <meta name="keywords" content="GuYi Access 开发文档, 授权验证 API, 签名信封, HMAC-SHA256, AES-256-CBC, HKDF, 设备绑定, 卡密 API, 易语言模块, Python 示例">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="GuYiovo">
     <link rel="canonical" href="https://guyi-access-wed.pages.dev/docs.html">
@@ -15,13 +15,13 @@
     <meta property="og:locale" content="zh_CN">
     <meta property="og:site_name" content="GuYi Access">
     <meta property="og:title" content="GuYi Access 开发文档｜授权验证 API 与加密说明">
-    <meta property="og:description" content="部署说明、JSON API、授权验证、设备绑定、AES-256-GCM 解密及多语言客户端集成示例。">
+    <meta property="og:description" content="部署说明、签名信封协议、授权验证、设备绑定与多语言客户端集成示例。">
     <meta property="og:url" content="https://guyi-access-wed.pages.dev/docs.html">
     <meta property="og:image" content="https://guyi-access-wed.pages.dev/img/mockup-pc.png">
     <meta property="og:image:alt" content="GuYi Access 软件界面预览">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GuYi Access 开发文档">
-    <meta name="twitter:description" content="了解如何部署 GuYi Access，并接入授权验证、设备绑定和 AES-256-GCM API 响应。">
+    <meta name="twitter:description" content="了解如何部署 GuYi Access，并接入授权验证、设备绑定与签名加密 API。">
     <meta name="twitter:image" content="https://guyi-access-wed.pages.dev/img/mockup-pc.png">
     <script type="application/ld+json">
     {
@@ -29,7 +29,7 @@
       "@type": "TechArticle",
       "headline": "GuYi Access 开发文档",
       "name": "GuYi Access 开发文档",
-      "description": "GuYi Access 部署、JSON 授权验证 API 接入、设备绑定处理及 AES-256-GCM 响应解密技术指南。",
+      "description": "GuYi Access 部署、签名信封授权验证 API 接入、设备绑定与多语言客户端实现指南。",
       "url": "https://guyi-access-wed.pages.dev/docs.html",
       "inLanguage": "zh-CN",
       "author": {"@type": "Person", "name": "GuYiovo"},
@@ -41,8 +41,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/docs.css?v=20261118-blackwhite2">
-    <script src="js/docs.js?v=20261118-nav1" defer></script>
-    <script src="js/changelog.js?v=20261118-nav1" defer></script>
+    <script src="js/docs.js?v=20261129-nav1" defer></script>
+    <script src="js/changelog.js?v=20261129-sign1" defer></script>
 </head>
 <body>
 <div class="cursor-glow" id="cursor-glow"></div>
@@ -51,7 +51,7 @@
 <nav class="nav-container">
 <div class="nav-brand-group">
 <a class="nav-brand" href="index.html"><img alt="GuYi Access 标志" src="https://pub-8a73d0f678a64dc9abb02ea54e4c44c5.r2.dev/logo.png">GuYi Access</a>
-<div class="nav-version" aria-label="GuYi Access 当前最新版本"><span class="nav-version-label-full">当前最新版本：</span><span class="nav-version-label-short">当前版本：</span><span class="nav-version-label-tiny">版本：</span><strong id="nav-latest-version">2026.11.18</strong><span class="sr-only" id="latest-version-status">正在同步云端版本号…</span></div>
+<div class="nav-version" aria-label="GuYi Access 当前最新版本"><span class="nav-version-label-full">当前最新版本：</span><span class="nav-version-label-short">当前版本：</span><span class="nav-version-label-tiny">版本：</span><strong id="nav-latest-version">2026.11.29</strong><span class="sr-only" id="latest-version-status">正在同步云端版本号…</span></div>
 </div>
 <div class="nav-links">
 <a href="index.html">首页</a>
@@ -63,7 +63,7 @@
 </header>
 <div class="docs-page-header">
 <h1>GuYi Access 开发文档</h1>
-<p>本文档基于当前公开的项目源码，介绍 API 接口、多语言客户端集成示例，以及 AES-256-GCM 响应解密方式。</p>
+<p>本文档基于当前公开的项目源码，介绍签名信封通信协议、API 接口、多语言客户端参考实现与会话票据机制。</p>
 </div>
 <main>
 <section class="section docs-section-bg" style="padding-top: 20px;">
@@ -83,15 +83,15 @@
 <a href="#admin-api">自动化卡密分发 API</a>
 <div class="docs-nav-group">安全与防护</div>
 <a href="#defend">云端黑名单</a>
-<a href="#crypto">AES-256-GCM 加密</a>
-<a href="#examples">8 种语言的客户端示例</a>
+<a href="#crypto">签名与加密协议</a>
+<a href="#examples">多语言参考实现</a>
 <a href="#error-codes">全局状态代码</a>
 </aside>
 <article class="docs-content">
 <div class="qq-banner reveal" id="contact">
 <div>
 <h3><i class="fab fa-telegram" style="color:#0088FF"></i> 开发者社群</h3>
-<p>如需交流跨语言接入、请求调试或 AES-256-GCM 解密问题，欢迎加入 Telegram 开发者社群：<strong>@GuYi0u0</strong></p>
+<p>如需交流跨语言接入、信封调试或签名校验问题，欢迎加入 Telegram 开发者社群：<strong>@GuYi0u0</strong></p>
 </div>
 <a class="qq-btn" href="https://t.me/GuYi0u0" target="_blank">加入社群</a>
 </div>
@@ -108,7 +108,7 @@
 </div>
 <div class="disclaimer-card">
 <div class="disclaimer-card-title">2. 使用者需要具备基本技术能力</div>
-<div class="disclaimer-card-desc">本文档介绍当前源码中实现的通信协议、API 参数和 AES-256-GCM 响应格式。跨平台接入需要具备基本编程能力，并能够独立调试请求和分析日志。</div>
+<div class="disclaimer-card-desc">本文档介绍当前源码中实现的签名信封协议、API 参数与响应格式。跨平台接入需要具备基本编程能力，并能够独立调试请求和分析日志。</div>
 </div>
 <div class="disclaimer-card">
 <div class="disclaimer-card-title">3. 请合理使用开源资源</div>
@@ -125,41 +125,61 @@
 </div>
 <div class="doc-block reveal" id="setup">
 <h2>系统要求与部署</h2>
-<p>GuYi Access Pro v2026.10.6 后端基于原生 PHP 构建，运行负载较轻，满足基本要求的 Web 环境即可部署。</p>
+<p>GuYi Access Pro v2026.11.29 后端基于原生 PHP 构建，运行负载较轻，满足基本要求的 Web 环境即可部署。</p>
 <ul><li><strong>PHP 版本：</strong>建议使用 7.2 或更高版本（必须启用 PDO 和 JSON 扩展）</li><li><strong>数据库：</strong>MySQL 5.6 或更高版本</li></ul>
 <h3>快速部署步骤：</h3>
 <p>将源码上传到网站根目录，然后访问 <code>http://你的域名/install.php</code>。按照页面提示填写数据库连接信息并点击安装，系统将自动创建所需的数据表。</p>
 </div>
 <div class="doc-block reveal" id="protocol">
-<h2>通信协议与全局请求频率限制</h2>
-<p>当前服务端提供统一的 JSON API 供客户端验证。请向应用管理后台提供的真实 PHP API 地址发送 HTTPS POST 请求；不要默认静态官网域名就是 API 域名。</p>
+<h2>通信协议：签名信封</h2>
+<p>v2026.11.29 起，客户端与服务端之间不再直接传明文参数，而是统一发送「签名信封」：载荷加密、外层签名、时间戳窗口 + 一次性随机数防重放。</p>
 <div class="inline-code"><span class="k">POST</span> /Verifyfile/api.php<br/>Content-Type: application/json</div>
-<p>服务端按 IP 地址限制请求频率，超出限制时会返回 HTTP 429 和 JSON 错误。客户端应设置连接与读取超时，并在收到频率限制响应后稍后重试。请避免频繁轮询。</p>
+<h3>信封字段</h3>
+<div class="table-wrapper glass-shine">
+<table>
+<thead><tr><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>v</code></td><td>协议版本，固定 <code>4</code></td></tr>
+<tr><td><code>kid</code></td><td>App Key，公开身份标识，形如 <code>gy_XXXXXXXXXXXXXXXXXXXX</code></td></tr>
+<tr><td><code>ts</code></td><td>Unix 秒级时间戳，与服务器相差超过窗口（默认 300 秒）会被拒绝</td></tr>
+<tr><td><code>n</code></td><td>16 位十六进制随机数，同一值只允许使用一次</td></tr>
+<tr><td><code>enc</code></td><td>加密套件：<code>aes256cbc-hmac256</code> / <code>aes256gcm</code> / <code>rc4-hmac256</code></td></tr>
+<tr><td><code>p</code></td><td>密文块：Base64URL(IV | 密文 | MAC)，或后台切到 Hex 时的十六进制</td></tr>
+<tr><td><code>sig</code></td><td>对签名原文做的 HMAC-SHA256（64 位小写 hex）</td></tr>
+<tr><td><code>s</code></td><td>可选。会话票据 handle，首次验证成功后由服务端下发</td></tr>
+</tbody>
+</table>
+</div>
+<h3>签名原文</h3>
+<div class="inline-code">GYSIGN\n4\n{kid}\n{ts}\n{n}\n{enc}\n{p}</div>
+<p>按上述 7 行用 <code>\n</code> 连接（开头是固定的 <code>GYSIGN</code> 标识，不是版本号），用请求方向的 MAC 密钥做 HMAC-SHA256。</p>
+<p>服务端按 IP 限流（超出返回 HTTP 429），请求体上限 256 KB（超出返回 413）。</p>
 </div>
 <div class="doc-block reveal" id="verify">
-<h2>卡密验证（以当前服务端源码为准）</h2>
-<p>当前版本的 <code>Verify.php</code> 不会校验旧版 <code>timestamp</code> 和 <code>sign</code> 字段。基础验证使用 <code>app_key</code> 和 <code>card_code</code>，同时建议提供稳定的 <code>device_hash</code>。请勿照搬旧版签名算法示例。</p>
-<h3>请求参数</h3>
+<h2>卡密验证</h2>
+<p>所有业务字段都放在加密载荷里，外层只看得见信封字段。解密后的载荷示例：</p>
+<div class="inline-code">{ "action": "verify", "card_code": "XXXX", "device_hash": "..." }</div>
+<h3>载荷参数</h3>
 <div class="table-wrapper glass-shine">
 <table>
 <thead><tr><th>参数</th><th>类型</th><th>是否必填</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td><code>app_key</code></td><td>字符串</td><td><span class="tag-req">必填</span></td><td>在管理后台创建应用时生成的 64 位十六进制 AppKey。当前加密实现会将其解码为 32 字节的 AES 密钥。</td></tr>
-<tr><td><code>card_code</code></td><td>字符串</td><td><span class="tag-req">验证时必填</span></td><td>用户输入的授权卡密。如果省略此参数，API 将返回应用更新信息和公开云变量，而不会执行卡密验证。</td></tr>
-<tr><td><code>device_hash</code></td><td>字符串</td><td><span class="tag-opt">建议填写</span></td><td>当前安装环境的稳定设备标识。服务端会将卡密绑定到该字符串。如果省略此参数，则会使用请求来源 IP 的 MD5 哈希值作为备用标识；网络变化时可能导致绑定不稳定。</td></tr>
-<tr><td><code>custom_data</code></td><td>字符串</td><td><span class="tag-opt">选填</span></td><td>与卡密关联的自定义文本。如需存储 JSON，请先将其序列化为字符串再发送。</td></tr>
-<tr><td><code>action</code></td><td>字符串</td><td><span class="tag-opt">选填</span></td><td>默认操作为卡密验证，可以省略此字段。只有在服务端明确实现了相应管理操作时，才使用其他 action。</td></tr>
+<tr><td><code>action</code></td><td>字符串</td><td><span class="tag-opt">选填</span></td><td>默认 <code>verify</code>；可选 <code>heartbeat</code> / <code>vars</code> / <code>unbind</code> / <code>logout</code> 及管理类 action。</td></tr>
+<tr><td><code>card_code</code></td><td>字符串</td><td><span class="tag-req">验证时必填</span></td><td>用户输入的授权卡密。使用会话票据（信封 <code>s</code>）时可省略。</td></tr>
+<tr><td><code>device_hash</code></td><td>字符串</td><td><span class="tag-opt">建议填写</span></td><td>稳定的设备标识并持久化。省略时回退为「IP + 应用」的哈希，网络变化会导致绑定不稳定。</td></tr>
+<tr><td><code>custom_data</code></td><td>字符串</td><td><span class="tag-opt">选填</span></td><td>与卡密关联的自定义文本，需要存 JSON 时先序列化成字符串。</td></tr>
+<tr><td><code>vars_etag</code></td><td>整数</td><td><span class="tag-opt">选填</span></td><td>上次拿到的 <code>vars_version</code>；一致时服务端返回 <code>unchanged: true</code>，不再下发变量内容。</td></tr>
 </tbody>
 </table>
 </div>
-<h3>重要提示：当前服务端的客户端访问限制</h3>
-<div class="alert alert-warn"><i class="fas fa-triangle-exclamation"></i><div>当前的 <code>Database::verifyCard()</code> 会检查 HTTP <code>User-Agent</code>。只有其中包含 <code>[IOS_WEBAPP_VERIFIED]</code>，或该卡密已设置 <code>browser_whitelist=1</code> 时，验证才会继续。下方通用 SDK 示例不会伪造此标记。对于普通桌面端或移动端客户端，请根据自身策略启用对应卡密的浏览器白名单，或调整服务端客户端授权逻辑，否则请求将被拒绝。</div></div>
-<h3>响应格式与成功判断</h3>
-<p>成功解密后的响应结构为 <code>{code, msg, data}</code>。<code>data</code> 对象可能包含 <code>expire_time</code>、<code>custom_data</code>、<code>update</code> 和 <code>variables</code>。请通过 JSON 字段 <code>code === 200</code> 判断业务是否成功。部分错误响应为未加密的 JSON，因此不要假设每个响应都包含 <code>encrypted_data</code>。</p>
+<h3>响应</h3>
+<p>响应同样是签名信封，解密后是 <code>{code, msg, data}</code>。客户端必须先比对响应里的 <code>n</code> 与自己发出的 <code>n</code> 是否一致，再验 MAC、解密，最后看 <code>code === 200</code>。</p>
+<p>验证成功时 <code>data</code> 包含 <code>expire_time</code>、<code>custom_data</code>、<code>update</code>、<code>vars_version</code>、<code>variables</code>；首次验证还会带 <code>session</code>（handle / secret / ttl）。</p>
 </div>
 <div class="doc-block reveal" id="heartbeat">
-<h2>活跃设备与心跳更新</h2>
-<p>当前源码没有单独实现 <code>action=heartbeat</code> 分支。已绑定设备再次提交相同的应用密钥和 <code>device_hash</code> 时，服务端会刷新该活跃设备的 <code>last_heartbeat</code>。请勿将旧版 <code>action=heartbeat</code> 当作独立接口。轮询时应保持合理间隔，并遵守单 IP 请求频率限制。</p>
+<h2>心跳与活跃设备</h2>
+<p><code>action=heartbeat</code> 现在是 <code>verify</code> 的语义别名：携带会话票据时只需提交 <code>s</code>，服务端从票据里取卡密与设备码并续期，不会重复写卡密记录。</p>
+<p>已绑定设备再次提交相同设备码时，服务端刷新该设备的 <code>last_heartbeat</code>。轮询建议 5～15 分钟一次，并遵守单 IP 频率限制。</p>
 </div>
 <div class="doc-block reveal" id="unbind">
 <h2>设备自助解绑</h2>
@@ -171,33 +191,34 @@
 </ul>
 </div>
 <div class="doc-block reveal" id="vars">
-<h2>软件更新与云变量</h2>
-<p>提供有效的 <code>app_key</code> 但不提供 <code>card_code</code> 时，API 会返回应用更新信息和公开云变量。卡密验证成功后，响应中的 <code>data</code> 对象也可能包含卡密到期时间、自定义数据、更新信息和应用变量。</p>
-<p><code>custom_data</code> 是与卡密关联的自定义字符串，并非独立的变量接口。发送对象前，请先将其序列化为 JSON 文本。不要将嵌入客户端或云变量中的 AppKey 视为无法提取的秘密。</p>
+<h2>软件更新与云端变量</h2>
+<p>三种取法：<code>action=vars</code> 只取公开变量（公告、开关，不需要卡密）；不带 <code>card_code</code> 的验证会返回更新信息与公开变量；卡密验证成功后返回该应用的全部变量（含私有）。</p>
+<p>响应里的 <code>vars_version</code> 是变量版本号，客户端下次请求带上 <code>vars_etag</code> 即可省掉重复下发。修改变量后版本号自增，客户端会拿到新内容。</p>
+<p><code>custom_data</code> 是卡密维度的自定义文本，不是变量接口；不要把它和云端变量混用。</p>
 </div>
 <div class="doc-block reveal" id="admin-api">
 <h2>自动化卡密分发平台与管理 API</h2>
-<p>这些接口用于自动化卡密分发平台和机器人管理。请求<strong>必须携带 <code>api_token</code></strong> 进行身份验证。</p>
+<p>这些接口用于发卡网、机器人等自动化场景。请求<strong>必须携带 <code>api_token</code></strong>，令牌在后台「通讯与安全 → 管理对接令牌」生成或重置，不再有硬编码默认值。</p>
 <div class="alert alert-warn">
 <i class="fas fa-lock" style="font-size: 16px; margin-top: 2px;"></i>
-<div><strong>安全警告：</strong>当前仓库中包含硬编码的默认管理 API 令牌。部署前，请将其替换为高强度随机令牌，并通过安全配置或环境变量加载。切勿将管理令牌写入客户端应用或公开文档。</div>
+<div><strong>安全提示：</strong>管理令牌只给服务端脚本使用，切勿写进客户端。旧版默认令牌 <code>GuYiAdmin123</code> 默认已失效，如需过渡可在后台打开「兼容旧版管理令牌」。</div>
 </div>
 <h3>1. 批量生成卡密（用于分发平台）</h3>
 <ul>
 <li><strong>参数：</strong> <code>action=generate</code>, <code>api_token=YOUR_TOKEN</code>, <code>app_id=YOUR_APP_ID</code>, <code>type=day</code> 或 <code>type=custom</code>, <code>num=COUNT</code></li>
-<li><strong>可选参数：</strong> <code>pre=PREFIX</code>, <code>note=NOTE</code>, <code>custom_hours=HOURS</code> （与 <code>type=custom</code> 搭配使用）</li>
-<li><strong>响应：</strong> 响应中包含 <code>card_string</code> 字段，其中的卡密以换行符分隔，可直接导入分发平台。</li>
+<li><strong>可选参数：</strong> <code>pre=PREFIX</code>, <code>note=NOTE</code>, <code>custom_hours=HOURS</code>（与 <code>type=custom</code> 搭配）</li>
+<li><strong>响应：</strong> 包含 <code>card_string</code> 字段，卡密以换行分隔，可直接导入分发平台。</li>
 </ul>
 <h3>2. 强制下线并解绑（不扣除时长）</h3>
 <ul>
 <li><strong>参数：</strong> <code>action=kick</code>, <code>api_token=YOUR_TOKEN</code>, <code>card_code=TARGET_CARD_CODE</code></li>
-<li><strong>用途：</strong> 管理员可以强制清除目标卡密的设备绑定，<strong>且不会扣除任何惩罚时长</strong>。</li>
+<li><strong>用途：</strong> 管理员强制清除设备绑定，<strong>不扣除任何惩罚时长</strong>。</li>
 </ul>
 <h3>3. 封禁、解封与永久删除</h3>
 <ul>
-<li><strong>加入黑名单：</strong> <code>action=ban</code> （暂停该卡密，并阻止用户登录）</li>
-<li><strong>解除封禁：</strong> <code>action=unban</code> （恢复正常状态）</li>
-<li><strong>永久删除：</strong> <code>action=del_card</code> （从数据库中永久删除该卡密）</li>
+<li><strong>加入黑名单：</strong> <code>action=ban</code>（暂停卡密）</li>
+<li><strong>解除封禁：</strong> <code>action=unban</code></li>
+<li><strong>永久删除：</strong> <code>action=del_card</code></li>
 </ul>
 </div>
 <div class="doc-block reveal" id="defend">
@@ -211,23 +232,30 @@
 </ul>
 </div>
 <div class="doc-block reveal" id="crypto">
-<h2>AES-256-GCM 响应解密</h2>
-<p>在管理后台启用 API 加密，并且服务端在构建响应时获得有效 AppKey 后，外层响应将包含 <code>encrypted_data</code>。请先对该值进行 Base64 解码，再按照服务端使用的顺序拆分数据。</p>
-<div class="inline-code">{ "encrypted_data": "Base64(IV + Tag + Ciphertext)" }</div>
+<h2>签名与加密协议</h2>
+<p>服务端不使用 <code>app_key</code> 直接当密钥，而是由 <code>App Secret</code> 派生四把方向密钥，请求与响应各一套。</p>
+<h3>1. 密钥派生（HKDF-SHA256）</h3>
+<div class="inline-code">salt = "GYSIGN|" + kid
+req_enc = HKDF-SHA256(secret, salt, "GYSIGN/req/enc", 32)
+req_mac = HKDF-SHA256(secret, salt, "GYSIGN/req/mac", 32)
+res_enc = HKDF-SHA256(secret, salt, "GYSIGN/res/enc", 32)
+res_mac = HKDF-SHA256(secret, salt, "GYSIGN/res/mac", 32)</div>
+<h3>2. 密文块</h3>
 <ul>
-<li><strong>密钥：</strong> 当前服务端会将 64 位十六进制 <code>app_key</code> 解码为 32 字节 AES-256 密钥，不会使用 <code>api_secret</code>。</li>
-<li><strong>前 12 字节：</strong> IV（初始化向量）。</li>
-<li><strong>接下来的 16 字节：</strong> GCM Tag（认证标签）。</li>
-<li><strong>剩余字节：</strong> 密文。部分编程语言的加密库要求认证标签位于密文之后，因此示例会根据各语言库的要求重新排列数据缓冲区。</li>
-<li><strong>身份验证：</strong> 务必验证 GCM Tag。如果解密或身份验证失败，应拒绝该响应并停止后续处理。</li>
-<li><strong>错误响应处理：</strong> 当前部分错误处理路径在没有 AppKey 的情况下构建响应，因此会返回 <code>{code, msg, data}</code> 格式的明文 JSON。客户端必须同时支持这两种响应格式。</li>
+<li><strong>aes256cbc-hmac256（通用，易语言默认）</strong>：<code>IV = HMAC(enc, "GYSIGN/iv/"+ts+"/"+n)[0:16]</code>，AES-256-CBC + PKCS7，最后接 <code>TAG = HMAC(mac, "GYSIGN/t" + IV + CT)</code>。</li>
+<li><strong>aes256gcm</strong>：12 字节 IV，AAD 为 <code>"GYSIGN|"+ts+"|"+n</code>，密文后接 16 字节 GCM Tag。</li>
+<li><strong>rc4-hmac256</strong>：仅给极老工具链用，每报文用 HMAC 派生一次性 RC4 密钥，同样带 HMAC 校验。</li>
 </ul>
-<p><strong>安全说明：</strong> AppKey 同时承担客户端可见标识和对称解密密钥的作用。如果将其嵌入桌面端或移动端应用，可能通过逆向分析提取；代码混淆无法保证其绝对保密。切勿将管理用的 <code>api_token</code> 放入客户端。</p>
+<p>无论哪种套件，<code>p</code> 都是 <code>Base64URL(IV | 密文 | Tag)</code>（后台切 Hex 时为十六进制）。解密前先验 Tag，验不过直接丢弃，绝不解密。</p>
+<h3>3. 会话票据</h3>
+<p>首次验证成功后，响应 <code>data.session</code> 里有 <code>handle</code> / <code>secret</code> / <code>ttl</code>。后续请求在信封里带上 <code>s = handle</code>，密钥改为 <code>HKDF(secret, "GYSIGN|sess|"+handle, ...)</code>，长期 App Secret 不再随每次请求传播。票据过期返回 401，用 App Secret 重新验证即可。</p>
+<h3>4. 安全边界</h3>
+<p>App Secret 仍然内嵌在客户端里，逆向分析有可能提取。协议层能保证的是：抓包看不到明文、改不了内容、重放会被拒；剩下的「防破解」属于客户端加固范畴。</p>
 </div>
 <div class="doc-block reveal" id="examples">
-<h2>8 种编程语言的客户端接入示例</h2>
-<p>以下示例与当前仓库中的请求字段、响应结构和 AES-GCM 字节布局保持一致。请替换 API 地址、AppKey、卡密和稳定设备标识，然后安装对应编程语言所需的依赖。</p>
-<p>请先阅读上方的“客户端访问限制”。当前服务端可能要求启用卡密的浏览器白名单；否则，即使通用 SDK 的请求格式正确，也可能被拒绝。</p>
+<h2>多语言客户端参考实现</h2>
+<p>右侧代码面板提供 PHP / Python / Node.js / 易语言 四份可直接运行的参考实现，覆盖「派生密钥 → 组装信封 → 请求 → 验签解密」全流程。其他语言按同样步骤实现即可，自检向量见仓库 <code>docs/PROTOCOL-VECTORS.md</code>。</p>
+<p>易语言建议直接使用仓库内的通讯模块：<code>sdk/e-language/GuYi Access 通讯模块 v2026.11.29.txt</code>，只依赖精易模块，不需要第三方 DLL。</p>
 </div>
 <div class="doc-block reveal" id="error-codes">
 <h2>全局状态代码</h2>
@@ -235,16 +263,20 @@
 <table>
 <thead><tr><th>业务代码</th><th>含义</th><th>建议的客户端处理方式</th></tr></thead>
 <tbody>
-<tr><td><code>200</code></td><td>验证或请求成功</td><td>仅当解密和解析均完成，且业务代码为 200 时，才继续执行。</td></tr>
-<tr><td><code>400</code></td><td>缺少必填参数、未提供卡密，或 action 参数无效</td><td>检查必填字段和参数名称。</td></tr>
-<tr><td><code>403</code></td><td>AppKey 错误、应用不可用、卡密无效或已被封禁、设备与现有绑定冲突，或触发了客户端策略</td><td>显示服务端返回的 <code>msg</code> 并拒绝访问。不要将错误响应当作成功。</td></tr>
-<tr><td><code>404</code></td><td>部分管理操作指定的卡密记录不存在</td><td>检查目标卡密和应用。</td></tr>
-<tr><td><code>429</code></td><td>超出单 IP 请求频率限制</td><td>降低请求频率，稍后再重试。</td></tr>
-<tr><td><code>500</code></td><td>服务器内部错误</td><td>检查服务端日志和数据库连接。</td></tr>
+<tr><td><code>200</code></td><td>验证或请求成功</td><td>验签、解密、比对 nonce 且 code 为 200 后才继续。</td></tr>
+<tr><td><code>400</code></td><td>参数错误、时间戳/随机数格式错误、套件不支持、解密失败</td><td>检查信封字段与本地时间。</td></tr>
+<tr><td><code>401</code></td><td>App Key 无效、签名校验失败、会话已过期</td><td>先清票据重试一次；仍失败则检查密钥是否已轮换。</td></tr>
+<tr><td><code>403</code></td><td>应用禁用、请求过期、卡密无效/封禁/过期、设备不符、云端封禁</td><td>展示服务端 <code>msg</code> 并拒绝继续。</td></tr>
+<tr><td><code>404</code></td><td>管理操作指定的卡密不存在</td><td>检查目标卡密与应用。</td></tr>
+<tr><td><code>409</code></td><td>检测到重放请求（nonce 重复）</td><td>重新生成 <code>ts</code> 与 <code>n</code> 再发一次。</td></tr>
+<tr><td><code>413</code></td><td>请求体超过 256 KB</td><td>检查是否误传了文件内容。</td></tr>
+<tr><td><code>426</code></td><td>客户端版本过低（后台已开启强制签名）</td><td>升级到签名信封协议。</td></tr>
+<tr><td><code>429</code></td><td>超出单 IP 请求频率限制</td><td>降低频率，稍后重试。</td></tr>
+<tr><td><code>500</code></td><td>服务器内部错误</td><td>查看服务端日志与数据库连接。</td></tr>
 </tbody>
 </table>
 </div>
-<p>注意：<code>code</code> 是 JSON 响应中的业务代码，不一定与 HTTP 状态码相同。请先安全解析响应，再检查业务代码；HTTP 429 等传输层状态码应单独记录。</p>
+<p>以上数值可以在后台「自定义响应码」里改成你自己的规则（例如把卡密过期改成 4010），客户端收到的就是改后的 code 与文案。HTTP 状态码与业务 <code>code</code> 是两套东西，请分别记录。</p>
 </div>
 </article>
 <div class="code-panel glass-shine reveal" id="code-panel">
